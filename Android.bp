@@ -4,6 +4,7 @@
 
 soong_namespace {
     imports: [
+        "device/amlogic/g12-common/compat/drm",
         "vendor/amlogic/g12-common",
     ],
 }
@@ -203,7 +204,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "liboemcrypto",
+    name: "liboemcrypto_vendor",
     owner: "askey",
     strip: {
         none: true,
@@ -211,7 +212,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm: {
             srcs: [
-                "proprietary/vendor/lib/liboemcrypto.so",
+                "proprietary/vendor/lib/liboemcrypto_vendor.so",
             ],
             shared_libs: [
                 "liblog",
@@ -311,6 +312,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libsecmem.so",
             ],
             shared_libs: [
+                "libsecmem_shim",
                 "liblog",
                 "libamavutils",
                 "libcrypto",
@@ -344,6 +346,44 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libteec",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libwvhidl",
+    owner: "askey",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libwvhidl.so",
+            ],
+            shared_libs: [
+                "android.hardware.drm@1.0",
+                "android.hardware.drm@1.1",
+                "android.hardware.drm@1.2",
+                "android.hardware.drm@1.3",
+                "android.hardware.drm@1.4",
+                "android.hidl.memory@1.0",
+                "libbase",
+                "libcrypto",
+                "libcutils",
+                "libhidlbase",
+                "libhidlmemory",
+                "liblog",
+                "libprotobuf-cpp-lite-3.9.1-vendorcompat",
+                "libutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -390,6 +430,15 @@ prebuilt_etc_xml {
     name: "manifest_android.hardware.drm@1.4-service.playready.xml",
     owner: "askey",
     src: "proprietary/vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.playready.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "manifest_android.hardware.drm@1.4-service.widevine.xml",
+    owner: "askey",
+    src: "proprietary/vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml",
     filename_from_src: true,
     sub_dir: "vintf/manifest",
     soc_specific: true,
@@ -456,6 +505,45 @@ cc_prebuilt_binary {
     prefer: true,
     relative_install_path: "hw",
     soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.drm@1.4-service.widevine",
+    owner: "askey",
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.drm@1.4-service.widevine",
+            ],
+            shared_libs: [
+                "android.hardware.drm@1.0",
+                "android.hardware.drm@1.1",
+                "android.hardware.drm@1.2",
+                "android.hardware.drm@1.3",
+                "libbase",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libbinder",
+                "android.hardware.drm@1.4",
+                "libwvhidl",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+    overrides: [
+        "com.google.android.widevine.nonupdatable",
+    ],
 }
 
 cc_prebuilt_binary {

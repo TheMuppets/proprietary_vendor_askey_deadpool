@@ -16,6 +16,7 @@ PRODUCT_COPY_FILES += \
     vendor/askey/deadpool/proprietary/vendor/etc/drm/playready/zgpriv.dat:$(TARGET_COPY_OUT_VENDOR)/etc/drm/playready/zgpriv.dat \
     vendor/askey/deadpool/proprietary/vendor/etc/drm/playready/zgpriv_protected.dat:$(TARGET_COPY_OUT_VENDOR)/etc/drm/playready/zgpriv_protected.dat \
     vendor/askey/deadpool/proprietary/vendor/etc/init/android.hardware.drm@1.4-service.playready.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.drm@1.4-service.playready.rc \
+    vendor/askey/deadpool/proprietary/vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.drm@1.4-service.widevine.rc \
     vendor/askey/deadpool/proprietary/vendor/etc/init/android.hardware.oemlock@1.0-service.droidlogic.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.oemlock@1.0-service.droidlogic.rc \
     vendor/askey/deadpool/proprietary/vendor/etc/init/android.hardware.security.keymint-service.amlogic.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.security.keymint-service.amlogic.rc \
     vendor/askey/deadpool/proprietary/vendor/etc/init/hdcp_tx22.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hdcp_tx22.rc \
@@ -42,17 +43,20 @@ PRODUCT_PACKAGES += \
     libakeymint \
     libakeymint_remote_prov_support \
     libamavutils \
-    liboemcrypto \
+    liboemcrypto_vendor \
     libplayready \
     libplayreadymediadrmplugin \
     libsecmem \
     libtee_load_video_fw \
+    libwvhidl \
     DeadpoolService \
     android.hardware.oemlock@1.0-service.droidlogic.xml \
     android.hardware.security.keymint-service-no-rkp.amlogic.xml \
     manifest_android.hardware.drm@1.4-service.playready.xml \
+    manifest_android.hardware.drm@1.4-service.widevine.xml \
     hdcp_tx22 \
     android.hardware.drm@1.4-service.playready \
+    android.hardware.drm@1.4-service.widevine \
     android.hardware.oemlock@1.0-service.droidlogic \
     android.hardware.security.keymint-service.amlogic \
     tee-supplicant \
