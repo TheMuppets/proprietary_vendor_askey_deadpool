@@ -409,15 +409,6 @@ android_app_import {
 }
 
 prebuilt_etc_xml {
-    name: "android.hardware.oemlock@1.0-service.droidlogic.xml",
-    owner: "askey",
-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.oemlock@1.0-service.droidlogic.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
     name: "android.hardware.security.keymint-service-no-rkp.amlogic.xml",
     owner: "askey",
     src: "proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-no-rkp.amlogic.xml",
@@ -544,41 +535,6 @@ cc_prebuilt_binary {
     overrides: [
         "com.google.android.widevine.nonupdatable",
     ],
-}
-
-cc_prebuilt_binary {
-    name: "android.hardware.oemlock@1.0-service.droidlogic",
-    owner: "askey",
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.oemlock@1.0-service.droidlogic",
-            ],
-            shared_libs: [
-                "android.hardware.oemlock@1.0",
-                "libbase",
-                "libcutils",
-                "libdumpstateutil",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libsystemcontrolservice",
-                "vendor.amlogic.hardware.systemcontrol@1.0",
-                "vendor.amlogic.hardware.systemcontrol@1.1",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
 }
 
 cc_prebuilt_binary {
